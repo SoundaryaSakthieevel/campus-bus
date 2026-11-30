@@ -1,0 +1,17 @@
+{
+  "name": "campus-bus-schedule",
+  "version": "1.0.0",
+  "description": "Campus Bus Schedule Information System: routes, boarding points, timings and student queries.",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "ADMIN_PASSWORD=admin123 node --watch server.js",
+    "test": "node --test",
+    "build": "node scripts/build.js",
+    "add-route": "node scripts/add-route.js"
+  }
+}

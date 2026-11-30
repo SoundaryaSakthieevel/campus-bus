@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Admin · Campus Bus Schedule</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="/">🚌 Campus Bus Schedule · Admin</a>
+      <nav aria-label="Main">
+        <a href="/">Student view</a>
+        <button id="logout" class="btn small" type="button" hidden>Log out</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="login-view" class="panel login-panel" hidden>
+      <h1>Admin login</h1>
+      <form id="login-form">
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" required autocomplete="current-password">
+        </div>
+        <div id="login-error" class="notice error" hidden role="alert"></div>
+        <div><button class="btn primary" type="submit">Log in</button></div>
+      </form>
+    </section>
+
+    <section id="dash-view" hidden>
+      <div class="tabs" role="tablist" aria-label="Admin sections">
+        <button class="btn" role="tab" id="tab-routes" aria-selected="true" aria-controls="pane-routes" type="button">Bus routes</button>
+        <button class="btn" role="tab" id="tab-queries" aria-selected="false" aria-controls="pane-queries" type="button">Student queries <span id="open-count"></span></button>
+      </div>
+
+      <div id="pane-routes" role="tabpanel" aria-labelledby="tab-routes">
+        <div class="toolbar">
+          <h1>Bus routes</h1>
+          <button id="add-route" class="btn primary" type="button">Add route</button>
+        </div>
+        <div id="routes-msg" class="notice" hidden role="status"></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Route</th><th>Path</th><th>Timing</th><th>Boarding points</th><th>Status</th><th><span class="sr-only">Actions</span></th></tr></thead>
+            <tbody id="routes-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="pane-queries" role="tabpanel" aria-labelledby="tab-queries" hidden>
+        <div class="toolbar"><h1>Student queries</h1></div>
+        <div id="queries-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="route-dialog" aria-labelledby="route-dialog-title"></dialog>
+  <footer class="site-footer">Campus Bus Schedule <span id="build-info"></span></footer>
+  <script type="module" src="/js/admin.js"></script>
+</body>
+</html>

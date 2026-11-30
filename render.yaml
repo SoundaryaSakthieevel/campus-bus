@@ -1,0 +1,12 @@
+# Render Blueprint: deploys the Dockerfile as a web service.
+# autoDeployTrigger: checksPass means Render only deploys a commit after the GitHub Actions CI checks pass.
+services:
+  - type: web
+    name: campus-bus-schedule
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: ADMIN_PASSWORD
+        sync: false # you are asked for it in the Render dashboard; it is never stored in Git

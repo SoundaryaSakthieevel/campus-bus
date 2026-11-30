@@ -1,0 +1,103 @@
+[
+  {
+    "id": "a1b2c3d4e501",
+    "number": "R1",
+    "name": "Gobichettipalayam - Campus",
+    "origin": "Gobichettipalayam",
+    "destination": "Campus",
+    "departure": "06:30",
+    "arrival": "08:15",
+    "returnDeparture": "16:45",
+    "days": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+    "status": "available",
+    "note": "",
+    "bus": { "registration": "TN 36 AB 1101", "type": "Non-AC", "capacity": 52, "driver": "Mr. Kumar" },
+    "stops": [
+      { "name": "Main Bus Stand", "time": "06:30" },
+      { "name": "Market Junction", "time": "06:45" },
+      { "name": "Government Hospital", "time": "07:05" },
+      { "name": "Railway Gate", "time": "07:30" }
+    ],
+    "updatedAt": "2026-11-01T00:00:00.000Z"
+  },
+  {
+    "id": "a1b2c3d4e502",
+    "number": "R2",
+    "name": "Coimbatore - Campus",
+    "origin": "Coimbatore",
+    "destination": "Campus",
+    "departure": "06:00",
+    "arrival": "08:30",
+    "returnDeparture": "17:00",
+    "days": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+    "status": "available",
+    "note": "",
+    "bus": { "registration": "TN 38 CD 2202", "type": "AC", "capacity": 48, "driver": "Mr. Selvam" },
+    "stops": [
+      { "name": "City Bus Stand", "time": "06:00" },
+      { "name": "Flyover Junction", "time": "06:25" },
+      { "name": "Industrial Estate", "time": "06:50" },
+      { "name": "Toll Plaza", "time": "07:30" }
+    ],
+    "updatedAt": "2026-11-01T00:00:00.000Z"
+  },
+  {
+    "id": "a1b2c3d4e503",
+    "number": "R3",
+    "name": "Tiruppur - Campus",
+    "origin": "Tiruppur",
+    "destination": "Campus",
+    "departure": "06:15",
+    "arrival": "08:20",
+    "returnDeparture": "16:50",
+    "days": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+    "status": "available",
+    "note": "",
+    "bus": { "registration": "TN 39 EF 3303", "type": "Non-AC", "capacity": 50, "driver": "Mr. Murugan" },
+    "stops": [
+      { "name": "New Bus Stand", "time": "06:15" },
+      { "name": "Kumaran Road", "time": "06:35" },
+      { "name": "Textile Park", "time": "07:00" }
+    ],
+    "updatedAt": "2026-11-01T00:00:00.000Z"
+  },
+  {
+    "id": "a1b2c3d4e504",
+    "number": "R4",
+    "name": "Bhavani - Campus",
+    "origin": "Bhavani",
+    "destination": "Campus",
+    "departure": "07:00",
+    "arrival": "08:30",
+    "returnDeparture": "16:40",
+    "days": ["Mon", "Tue", "Wed", "Thu", "Fri"],
+    "status": "delayed",
+    "note": "Running about 10 minutes late due to road work.",
+    "bus": { "registration": "TN 33 GH 4404", "type": "Non-AC", "capacity": 45, "driver": "Mr. Arun" },
+    "stops": [
+      { "name": "Bhavani Bus Stand", "time": "07:00" },
+      { "name": "Cauvery Bridge", "time": "07:20" }
+    ],
+    "updatedAt": "2026-11-01T00:00:00.000Z"
+  },
+  {
+    "id": "a1b2c3d4e505",
+    "number": "R5",
+    "name": "Mettupalayam - Campus",
+    "origin": "Mettupalayam",
+    "destination": "Campus",
+    "departure": "06:20",
+    "arrival": "08:25",
+    "returnDeparture": "",
+    "days": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+    "status": "unavailable",
+    "note": "Bus under maintenance until further notice.",
+    "bus": { "registration": "TN 40 JK 5505", "type": "Non-AC", "capacity": 52, "driver": "" },
+    "stops": [
+      { "name": "Town Bus Stand", "time": "06:20" },
+      { "name": "Forest Check Post", "time": "06:50" },
+      { "name": "Hospital Road", "time": "07:10" }
+    ],
+    "updatedAt": "2026-11-01T00:00:00.000Z"
+  }
+]

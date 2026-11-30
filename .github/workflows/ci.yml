@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Run automated tests
+        run: npm test
+
+      - name: Build (syntax and route-data checks)
+        run: npm run build
+
+  docker:
+    needs: test-and-build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build --build-arg GIT_COMMIT=${{ github.sha }} -t campus-bus:ci .
+
+      - name: Smoke-test the container
+        run: |
+          docker run -d --name bus -p 3000:3000 -e ADMIN_PASSWORD=ci-only-password campus-bus:ci
+          for i in $(seq 1 20); do
+            curl -fsS http://localhost:3000/api/health && break
+            sleep 1
+          done
+          curl -fsS http://localhost:3000/api/health | grep -q '"status":"ok"'
+          curl -fsS http://localhost:3000/api/routes | grep -q '"number"'
+          curl -fsS http://localhost:3000/ | grep -q 'Campus Bus Schedule'
+
+      - name: Show container logs on failure
+        if: failure()
+        run: docker logs bus

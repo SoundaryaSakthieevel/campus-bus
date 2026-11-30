@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="College bus routes, boarding points and timings.">
+  <title>Campus Bus Schedule</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="/">🚌 Campus Bus Schedule</a>
+      <nav aria-label="Main">
+        <a href="#queries">Ask a question</a>
+        <a href="/admin">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>Find your college bus</h1>
+      <p class="muted">Routes, boarding points and timings in one place.</p>
+      <form id="search-form" class="search" role="search">
+        <div class="field">
+          <label for="q">Search by route number</label>
+          <input id="q" name="q" type="search" placeholder="e.g. R1" autocomplete="off">
+        </div>
+        <div class="field small">
+          <label for="status">Availability</label>
+          <select id="status" name="status">
+            <option value="">All buses</option>
+            <option value="available">Available</option>
+            <option value="delayed">Delayed</option>
+            <option value="unavailable">Not running</option>
+          </select>
+        </div>
+      </form>
+    </section>
+
+    <p id="result-count" class="muted" aria-live="polite"></p>
+    <section id="routes" class="grid" aria-label="Bus routes"></section>
+
+    <section id="queries" class="panel" aria-labelledby="queries-title">
+      <h2 id="queries-title">Ask a transportation query</h2>
+      <p class="muted">Missing stop? Timing problem? Send us a message and the transport office will look into it.</p>
+      <form id="query-form" novalidate>
+        <div class="field">
+          <label for="qf-name">Your name</label>
+          <input id="qf-name" name="name" required maxlength="60" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="qf-email">Email (optional, so we can reply)</label>
+          <input id="qf-email" name="email" type="email" maxlength="100" autocomplete="email">
+        </div>
+        <div class="field">
+          <label for="qf-route">Related route (optional)</label>
+          <select id="qf-route" name="routeNumber"><option value="">General question</option></select>
+        </div>
+        <div class="field">
+          <label for="qf-message">Your question</label>
+          <textarea id="qf-message" name="message" required minlength="5" maxlength="1000"></textarea>
+        </div>
+        <div id="query-feedback" class="notice" hidden role="status"></div>
+        <div><button class="btn primary" type="submit">Send query</button></div>
+      </form>
+    </section>
+  </main>
+
+  <dialog id="detail" aria-labelledby="detail-title"></dialog>
+
+  <footer class="site-footer">Campus Bus Schedule <span id="build-info"></span></footer>
+  <script type="module" src="/js/student.js"></script>
+</body>
+</html>
